@@ -321,4 +321,245 @@ tbody tr:last-child td { border-bottom: 0; }
     border-radius: 0;
     box-shadow: none;
   }
+} 
+/* New POS features */
+.heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.align-left {
+  justify-self: start;
+  text-align: left;
+}
+
+.rack-label {
+  margin-top: 8px;
+  color: #087c6b;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.customer-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.customer-stat-grid > div {
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #f8fafc;
+}
+
+.customer-stat-grid span,
+.customer-stat-grid strong {
+  display: block;
+}
+
+.customer-stat-grid span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.customer-stat-grid strong {
+  margin-top: 7px;
+  font-size: 15px;
+}
+
+.modal-wide {
+  width: min(900px, 100%);
+}
+
+.modal-actions-between {
+  justify-content: space-between;
+  margin: 14px 0 22px;
+}
+
+.section-subheading {
+  margin: 22px 0 10px;
+  font-size: 14px;
+}
+
+.credit-status {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #edf2f7;
+  color: #526174;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.credit-status.overdue {
+  background: #fff0e8;
+  color: #b3561b;
+}
+
+.credit-status.due-soon {
+  background: #fff9df;
+  color: #8a6b00;
+}
+
+.credit-status.paid {
+  background: #e7f6f3;
+  color: #087c6b;
+}
+
+.allocation-list {
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fafbfd;
+}
+
+.allocation-list > p {
+  margin: 0 0 12px;
+}
+
+.allocation-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.allocation-row span strong,
+.allocation-row span small {
+  display: block;
+}
+
+.allocation-row span strong {
+  font-size: 12px;
+}
+
+.allocation-row span small {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.report-controls {
+  display: flex;
+  align-items: end;
+  gap: 13px;
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+}
+
+.report-controls label {
+  width: min(260px, 100%);
+}
+
+.report-print-heading {
+  display: none;
+}
+
+.reports-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+}
+
+.reports-grid .panel {
+  min-width: 0;
+}
+
+.report-full-width {
+  grid-column: 1 / -1;
+}
+
+.reports-grid h2 {
+  margin-bottom: 5px;
+}
+
+.reports-grid .muted {
+  margin: 0 0 13px;
+}
+
+@media (max-width: 760px) {
+  .customer-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reports-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .report-full-width {
+    grid-column: auto;
+  }
+
+  .report-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .report-controls label {
+    width: 100%;
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+
+  .topbar,
+  .report-controls,
+  .no-print,
+  .toast,
+  .modal-backdrop,
+  .invoice-toolbar {
+    display: none !important;
+  }
+
+  .content {
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .panel,
+  .stat-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .report-print-heading {
+    display: block;
+    margin-bottom: 18px;
+  }
+
+  .report-print-heading h2 {
+    margin: 0 0 5px;
+  }
+
+  .report-print-heading p {
+    margin: 0;
+    color: #555;
+    font-size: 11px;
+  }
+
+  .table-wrap {
+    overflow: visible !important;
+  }
+
+  table {
+    font-size: 9px !important;
+  }
+
+  th,
+  td {
+    padding: 6px !important;
+  }
 }
