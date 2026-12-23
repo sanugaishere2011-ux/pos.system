@@ -36,7 +36,7 @@ function startApp(supabase) {
     categories: [],
 
     settings: {
-      shop_name: "Spare Parts Shop",
+      shop_name: "Suneth Entarprises[zeno]",
       address: "",
       phone: ""
     },
